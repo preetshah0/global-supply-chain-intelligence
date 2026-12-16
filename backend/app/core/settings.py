@@ -10,8 +10,6 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_SECRET_KEY: str | None = None
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7
-    REDIS_URL: str
-    FRONT_END_URL: str
     APP_URL: str 
 
     model_config = SettingsConfigDict(
@@ -20,7 +18,11 @@ class Settings(BaseSettings):
     ) 
 
 @lru_cache
-def get_settings():
+def get_settings() -> Settings:
     return Settings()
 
 settings = get_settings()
+
+
+    # REDIS_URL: str
+    # FRONT_END_URL: str
