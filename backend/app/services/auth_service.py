@@ -97,6 +97,8 @@ async def login_service(
     user = await authenticate_user(db, email, password)
     if user is None or user.role != role:
         return None
+    if not user.is_active:
+        return False
 
     access_token = await create_access_token({"sub": user.id})
     refresh_token = await create_refresh_token({"sub": user.id})

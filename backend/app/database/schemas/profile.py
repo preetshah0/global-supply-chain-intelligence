@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import Optional
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from typing import Annotated, Optional
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, Field
 from backend.app.database.schemas.organization import OrganizationUpdate
 
 
@@ -47,10 +47,10 @@ class AdminProfileResponse(BaseModel):
 
 class BaseProfileUpdateRequest(BaseModel):
     email: Optional[EmailStr] = None
-    name: Optional[str] = Field(default=None, max_length=255)
-    phone_number: Optional[str] = Field(
-        default=None, max_length=15, pattern=r"^\+?[1-9]\d{6,14}$"
-    )
+    name: Annotated[Optional[str], Field(max_length=255)] = None
+    phone_number: Annotated[
+        Optional[str], Field(max_length=15, pattern=r"^\+?[1-9]\d{6,14}$")
+    ] = None
     address: Optional[str] = None
     current_password: Optional[str] = None
     new_password: Optional[str] = None

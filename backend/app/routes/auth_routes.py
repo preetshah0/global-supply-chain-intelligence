@@ -59,6 +59,8 @@ async def login_route(payload: LoginRequest, db: Session = Depends(get_db)):
         await forbidden_response("Account is inactive")
 
     result = await login(db=db, email=payload.email, password=payload.password)
+    if result is False:
+        await forbidden_response("Your account has been suspended. Please contact administrator.")
     if not result:
         await unauthorized_response("Invalid credentials")
     return await success_response(
@@ -98,11 +100,10 @@ async def refresh_route(payload: LogoutRequest, db: Session = Depends(get_db)):
     )
 
 
-@router.post("/logout")
+@router.post("/logout", dependencies=[Depends(get_current_user)])
 async def logout_route(
     payload: LogoutRequest,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
 ):
     if not payload.refresh_token:
         await error_response("Refresh token is required")
