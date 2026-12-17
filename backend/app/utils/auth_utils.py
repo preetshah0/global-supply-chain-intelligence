@@ -8,8 +8,9 @@ from sqlalchemy.orm import Session
 
 from backend.app.core.settings import settings
 from backend.app.database.database import get_db
+from backend.app.enum.UserRole import UserRole
 from backend.app.models.user import User
-from backend.app.utils.ApiResponse import unauthorized_response, forbidden_response
+from backend.app.utils.ApiResponse import HTTP_403_RESPONSE, unauthorized_response, forbidden_response
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 ALGORITHM = "HS256"
@@ -91,4 +92,16 @@ async def require_admin(current_user: User = Depends(get_current_user)) -> User:
 async def require_user(current_user: User = Depends(get_current_user)) -> User:
     if current_user.role != UserRole.USER:
         await forbidden_response("Forbidden: User access only")
+    return current_user
+
+
+async def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != UserRole.ADMIN:
+        await HTTP_403_RESPONSE("Forbidden: Admin access only")
+    return current_user
+
+
+async def require_user(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != UserRole.USER:
+        await HTTP_403_RESPONSE("Forbidden: User access only")
     return current_user

@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from backend.app.controllers.auth_controller import require_admin, require_user
 from backend.app.controllers.profile_controller import (
     get_admin_profile,
     get_user_profile,
@@ -20,6 +19,7 @@ from backend.app.utils.ApiResponse import (
     not_found_response,
     success_response,
 )
+from backend.app.utils.auth_utils import require_admin, require_user
 
 router = APIRouter(prefix="/profile", tags=["Profile"])
 
