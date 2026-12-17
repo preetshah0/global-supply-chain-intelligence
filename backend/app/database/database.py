@@ -4,7 +4,7 @@ from backend.app.core.settings import settings
 
 #engine connects database with backend
 # echo=True will show the SQL queries in the terminal
-engine = create_engine(settings.DATABASE_URL, echo=True)
+engine = create_engine(settings.DATABASE_URL, echo=False)
 
 #session manages the database connection, transactions, and provides ORM
 session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -14,9 +14,9 @@ session = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 class Base(DeclarativeBase):
     pass
 
-def init_db():
-    """Creates all tables in the database"""
-    Base.metadata.create_all(bind=engine)
+# def init_db():
+#     """Creates all tables in the database"""
+#     Base.metadata.create_all(bind=engine)
     
 #dependency to get the db session in routes
 #yield is like return but for generator functions

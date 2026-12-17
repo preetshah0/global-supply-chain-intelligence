@@ -3,13 +3,11 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import ValidationError
+from backend.app.routes.api import api_router
 from backend.app.utils.ApiResponse import (
     http_exception_handler,
     validation_exception_handler,
 )
-from backend.app.database.database import init_db
-
-init_db()
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -38,6 +36,8 @@ app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(ValidationError, validation_exception_handler)
 # Handles FastAPI HTTPException (401, 403, 404, etc.) in consistent ApiResponse format
 app.add_exception_handler(HTTPException, http_exception_handler)
+
+app.include_router(api_router)
 
 
 @app.get("/")
