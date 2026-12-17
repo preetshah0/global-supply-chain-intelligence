@@ -44,7 +44,7 @@ async def get_admin_profile(db: Session, user_id: str):
     return AdminProfileResponse.model_validate(user)
 
 
-async def _apply_profile_updates(db: Session, current_user: User, payload):
+async def apply_profile_updates(db: Session, current_user: User, payload):
     update_data = payload.model_dump(
         exclude_unset=True,
         exclude={"organization", "current_password", "new_password"},
@@ -89,7 +89,7 @@ async def _apply_profile_updates(db: Session, current_user: User, payload):
 async def update_user_profile(
     db: Session, current_user: User, payload: UserProfileUpdateRequest
 ):
-    status = await _apply_profile_updates(db, current_user, payload)
+    status = await apply_profile_updates(db, current_user, payload)
     if status is not True:
         return status
 
@@ -106,7 +106,7 @@ async def update_user_profile(
 async def update_admin_profile(
     db: Session, current_admin: User, payload: AdminProfileUpdateRequest
 ):
-    status = await _apply_profile_updates(db, current_admin, payload)
+    status = await apply_profile_updates(db, current_admin, payload)
     if status is not True:
         return status
 
